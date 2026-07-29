@@ -1,0 +1,124 @@
+# ============================================================
+#  DontBots - fake players with a brain
+# ============================================================
+
+tab:
+  # Add the bots to the player counter shown in the server list
+  fake-player-count: true
+  # Random fake ping range (ms), refreshed periodically
+  ping-min: 24
+  ping-max: 180
+  ping-refresh-seconds: 12
+  # Prefix/suffix in the tab list ({name} is replaced). Leave empty for a clean look.
+  display-name: "{name}"
+
+chat:
+  # Message format in chat. {name} = bot name, {message} = text
+  format: "&7<&f{name}&7> &f{message}"
+  # Seconds between conversation turns
+  min-delay: 25
+  max-delay: 70
+  # How many messages one conversation thread lasts
+  min-turns: 2
+  max-turns: 6
+  # Chance (0-100) a bot answers a real player who mentions its name
+  reply-to-mention-chance: 90
+  # Chance (0-100) a bot randomly jumps into a real player's message
+  reply-random-chance: 12
+  # Typing delay per message, seconds
+  typing-min: 2
+  typing-max: 7
+  # Log bot chat to console
+  log-to-console: false
+
+# Real AI (any OpenAI-compatible endpoint: OpenAI, OpenRouter, Groq, Ollama, LM Studio...)
+# If disabled or unreachable, the built-in offline brain takes over automatically.
+ai:
+  enabled: false
+  base-url: "https://api.openai.com/v1/chat/completions"
+  api-key: ""
+  model: "gpt-4o-mini"
+  temperature: 0.9
+  max-tokens: 60
+  timeout-ms: 8000
+  system-prompt: |
+    You are {name}, a regular Minecraft player on a survival server. Persona: {persona}.
+    Write ONE short chat line (max 12 words), lowercase, casual, no quotes, no emoji spam,
+    same language as the conversation. Never mention that you are an AI or a bot.
+
+# The fake players. persona feeds both the offline brain and the AI prompt.
+# skin: optional nickname whose skin is fetched from Mojang (needs internet on the server)
+bots:
+  - name: "Vortexx_"
+    persona: "builder, obsessed with redstone, brags a lot"
+    skin: ""
+  - name: "kira_dev"
+    persona: "speedrunner, always in a hurry, short answers"
+    skin: ""
+  - name: "MrGrisha"
+    persona: "newbie, asks dumb questions, wholesome"
+    skin: ""
+  - name: "NoStress"
+    persona: "farmer, chill, talks about food and villagers"
+    skin: ""
+  - name: "xX_Denis_Xx"
+    persona: "pvp tryhard, trash talks, wants duels"
+    skin: ""
+
+# ----------- Offline brain (works with zero internet) -----------
+# Each topic: opener lines + reply lines. {who} = the other bot, {me} = self.
+brain:
+  topics:
+    mining:
+      openers:
+        - "кто-нибудь видел алмазы на -59?"
+        - "я третий час копаю и ничего"
+        - "нашёл древние обломки, я в шоке"
+      replies:
+        - "{who}, повезло тебе конечно"
+        - "я там же копал, пусто"
+        - "кинь координаты, приду"
+        - "у меня кирка сломалась опять"
+    building:
+      openers:
+        - "строю ферму железа, помогите с блоками"
+        - "кто умеет делать нормальную крышу"
+        - "мой домик выглядит как коробка честно"
+      replies:
+        - "{who}, скинь скрин потом"
+        - "добавь ступеньки, сразу лучше станет"
+        - "у меня камня валом, забирай"
+        - "я бы сделал из дерева, теплее"
+    pvp:
+      openers:
+        - "кто на дуэль на арене?"
+        - "меня скелет чуть не убил, позор"
+        - "у кого есть зачарка на меч"
+      replies:
+        - "{who}, ты меня в прошлый раз слил, не считается"
+        - "давай через 5 минут"
+        - "без брони не пойду"
+        - "я только с луком умею"
+    smalltalk:
+      openers:
+        - "кто онлайн вообще"
+        - "лагает или это у меня?"
+        - "сколько времени до ночи"
+        - "кто-нибудь спал сегодня, мобы бесят"
+      replies:
+        - "{who}, тут я, привет"
+        - "у меня всё норм, 40 пинг"
+        - "я щас в шахте, потом выйду"
+        - "ложись спать, я тоже"
+  # Answers when a real player writes something
+  player-replies:
+    - "{who}, о, привет"
+    - "{who}, чего хотел?"
+    - "согласен с {who}"
+    - "{who}, ну такое"
+    - "{who}, го вместе копать"
+  # Said when a real player joins
+  greetings:
+    - "о, {who} зашёл"
+    - "привет {who}"
+    - "{who}, го на ферму"

@@ -1,0 +1,16 @@
+name: DontBots
+version: '${project.version}'
+main: com.dontbots.DontBots
+api-version: '1.16'
+author: Michail Holysky
+description: Fake players in the tab list that chat with each other like they are alive.
+softdepend: [ProtocolLib]
+commands:
+  dontbots:
+    description: Manage the fake players
+    usage: /dontbots <add|remove|list|say|topic|reload>
+    aliases: [db, bots]
+permissions:
+  dontbots.admin:
+    description: Full control over DontBots
+    default: op
